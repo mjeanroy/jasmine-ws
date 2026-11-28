@@ -37,3 +37,8 @@ updates:
     babel:
       patterns:
         - "@babel/*"
+  ignore:
+    # Babel 8 is not supported by karma-babel-preprocessor (unmaintained), which must be replaced by
+    # @rollup/plugin-babel, but @rollup/plugin-babel does not officially support Babel 8 yet.
+    - dependency-name: "@babel/*"
+      update-types: ["version-update:semver-major"]
